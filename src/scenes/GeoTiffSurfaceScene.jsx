@@ -1,11 +1,17 @@
 import React, { useEffect } from 'react';
 import { OrbitControls } from '@react-three/drei';
+import { useControls } from 'leva';
 import { useGeoTiff } from '../hooks/useGeoTiff';
 import Axis from '../components/Axis';
 import Surface from '../components/Surface';
 
 function GeoTiffSurfaceScene({ onScalesReady }) {
   const { surfaceData: data, scales, colorScale } = useGeoTiff('data/sado_dem.tif');
+
+  const { contourInterval, contourColor } = useControls({
+    contourInterval: { value: 50, min: 1, max: 200, step: 1, label: 'Contour Interval (m)' },
+    contourColor: { value: '#ffffff', label: 'Contour Color' },
+  });
 
   useEffect(() => {
     if (scales && colorScale) {
@@ -44,7 +50,13 @@ function GeoTiffSurfaceScene({ onScalesReady }) {
 
       <group>
         <Axis scales={scales} domain={scales.domain} />
-        <Surface data={data} scales={scales} colorScale={colorScale} />
+        <Surface
+          data={data}
+          scales={scales}
+          colorScale={colorScale}
+          contourInterval={contourInterval}
+          contourColor={contourColor}
+        />
       </group>
     </>
   );

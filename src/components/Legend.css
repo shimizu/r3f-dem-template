@@ -1,0 +1,19 @@
+.legend-container {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.legend-container svg text {
+  fill: white;
+}
+
+.legend-container svg line,
+.legend-container svg path {
+  stroke: white;
+}

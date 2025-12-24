@@ -1,7 +1,25 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
+import { shaderMaterial } from '@react-three/drei';
+import { extend } from '@react-three/fiber';
 
-const Surface = ({ data, scales, colorScale }) => {
+import vertexShader from '../shaders/customVertex.glsl?raw';
+import fragmentShader from '../shaders/customFragment.glsl?raw';
+
+const CustomMaterial = shaderMaterial(
+  {
+    uBlend: 0.0,
+    uOverrideColor: new THREE.Color('red'),
+    uContourInterval: 50.0,
+    uContourColor: new THREE.Color('white'),
+  },
+  vertexShader,
+  fragmentShader
+);
+
+extend({ CustomMaterial });
+
+const Surface = ({ data, scales, colorScale, contourInterval, contourColor }) => {
   const { yScale } = scales;
   const { width, height, widthSegments, heightSegments } = data;
 
@@ -13,36 +31,34 @@ const Surface = ({ data, scales, colorScale }) => {
 
     const positions = geom.attributes.position.array;
     const colors = [];
+    const rawElevations = [];
 
-    // three.js PlaneGeometryは頂点を行優先（row-major）で生成する
-    // ループを j (行) -> i (列) の順にする必要がある
     for (let j = 0; j <= heightSegments; j++) {
       for (let i = 0; i <= widthSegments; i++) {
-        // 頂点インデックスとデータインデックスは同じになる
         const index = j * (widthSegments + 1) + i;
         
-        // Y座標をデータに応じて更新
         const yValue = data.values[index] || 0;
         positions[index * 3 + 1] = yScale(yValue);
+        rawElevations.push(yValue);
 
-        // 頂点カラーを設定
         const color = new THREE.Color(colorScale(yValue));
         colors.push(color.r, color.g, color.b);
       }
     }
 
     geom.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    geom.computeVertexNormals(); // 法線を再計算してライティングを正しくする
+    geom.setAttribute('rawElevation', new THREE.Float32BufferAttribute(rawElevations, 1));
+    geom.computeVertexNormals();
     
     return geom;
   }, [width, height, widthSegments, heightSegments, yScale, data, colorScale]);
 
   return (
     <mesh geometry={geometry}>
-      <meshStandardMaterial
-        vertexColors={true}
+      <customMaterial
         side={THREE.DoubleSide}
-        roughness={0.5}
+        uContourInterval={contourInterval}
+        uContourColor={contourColor}
       />
     </mesh>
   );

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { fromUrl } from 'geotiff';
-import { scaleLinear } from 'd3-scale';
+import { scaleLinear, scaleSequential } from 'd3-scale';
 import { interpolateViridis } from 'd3-scale-chromatic';
 import { extent } from 'd3-array';
 
@@ -64,11 +64,7 @@ export const useGeoTiff = (url) => {
   const colorScale = useMemo(() => {
     if (!scales) return null;
     const domain = scales.yScale.domain();
-    const range = scales.yScale.ticks(10).map(t => {
-      const normalized = (t - domain[0]) / (domain[1] - domain[0]);
-      return interpolateViridis(normalized);
-    });
-    return scaleLinear().domain(scales.yScale.ticks(10)).range(range).clamp(true);
+    return scaleSequential(domain, interpolateViridis);
   }, [scales]);
 
   return { surfaceData, scales, colorScale };

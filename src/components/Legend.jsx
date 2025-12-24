@@ -1,27 +1,45 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { scaleLinear } from 'd3-scale';
+import { axisRight } from 'd3-axis';
+import { select } from 'd3-selection';
+import './Legend.css';
 
 const Legend = ({ yScale, colorScale }) => {
-  if (!yScale || !colorScale) return null;
+  const canvasRef = useRef(null);
+  const axisRef = useRef(null);
+  const width = 20;
+  const height = 200;
 
-  const ticks = yScale.ticks(5);
-  const legendHeight = 200; // in pixels
-  const legendWidth = 20; // in pixels
+  useEffect(() => {
+    if (!canvasRef.current || !colorScale) return;
+    const context = canvasRef.current.getContext('2d');
+    const colorScaleDomain = colorScale.domain();
+    const colorScaleY = scaleLinear().domain(colorScaleDomain).range([height, 0]);
 
-  const gradient = `linear-gradient(to top, ${colorScale.range().join(', ')})`;
+    for (let i = 0; i < height; i++) {
+      const y = colorScaleY.invert(i);
+      context.fillStyle = colorScale(y);
+      context.fillRect(0, i, width, 1);
+    }
+  }, [colorScale, height, width]);
+
+  useEffect(() => {
+    if (!axisRef.current || !yScale) return;
+    const yAxisScale = yScale.copy().range([height, 0]);
+    const yAxis = axisRight(yAxisScale).ticks(5);
+    select(axisRef.current)
+      .call(yAxis)
+      .selectAll('text')
+      .style('fill', 'white');
+    select(axisRef.current)
+      .selectAll('line, path')
+      .style('stroke', 'white');
+  }, [yScale, height]);
 
   return (
-    <div style={{ position: 'absolute', top: '50%', right: '50px', color: '#366', transform: 'translateY(-50%)', display: 'flex', alignItems: 'center' }}>
-      <div style={{ width: legendWidth, height: legendHeight, background: gradient }} />
-      <div style={{ marginLeft: '5px', height: legendHeight, position: 'relative' }}>
-        {ticks.map((tick, i) => {
-          const position = (tick - yScale.domain()[0]) / (yScale.domain()[1] - yScale.domain()[0]);
-          return (
-            <div key={i} style={{ position: 'absolute', bottom: `${position * 100}%`, transform: 'translateY(50%)', fontSize: '12px' }}>
-              - {Math.round(tick)}
-            </div>
-          );
-        })}
-      </div>
+    <div className="legend-container">
+      <canvas ref={canvasRef} width={width} height={height} />
+      <svg ref={axisRef} width={50} height={height} />
     </div>
   );
 };
