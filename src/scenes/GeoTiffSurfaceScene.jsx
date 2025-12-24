@@ -8,8 +8,11 @@ import Surface from '../components/Surface';
 function GeoTiffSurfaceScene({ onScalesReady }) {
   const { surfaceData: data, scales, colorScale } = useGeoTiff('data/sado_dem.tif');
 
+  // levaのuseControlsフックを使って、GUIコントロールを作成
   const { contourInterval, contourColor } = useControls({
+    // "Contour Interval (m)"というラベルのスライダーコントロール
     contourInterval: { value: 50, min: 1, max: 200, step: 1, label: 'Contour Interval (m)' },
+    // "Contour Color"というラベルのカラーピッカーコントロール
     contourColor: { value: '#ffffff', label: 'Contour Color' },
   });
 
