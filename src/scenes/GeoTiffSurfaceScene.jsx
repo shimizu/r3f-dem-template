@@ -11,9 +11,9 @@ function GeoTiffSurfaceScene({ onScalesReady }) {
   // levaのuseControlsフックを使って、GUIコントロールを作成
   const { contourInterval, contourColor, showContour } = useControls({
     // "Show Contour"というラベルの等高線表示切り替えチェックボックス
-    showContour: { value: true, label: 'Show Contour' },
+    showContour: { value: false, label: 'Show Contour' },
     // "Contour Interval (m)"というラベルのスライダーコントロール
-    contourInterval: { value: 50, min: 1, max: 200, step: 1, label: 'Contour Interval (m)' },
+    contourInterval: { value: 50, min: 5, max: 200, step: 1, label: 'Contour Interval (m)' },
     // "Contour Color"というラベルのカラーピッカーコントロール
     contourColor: { value: '#ffffff', label: 'Contour Color' },
   });
@@ -34,7 +34,7 @@ function GeoTiffSurfaceScene({ onScalesReady }) {
 
   return (
     <>
-      <color attach="background" args={['#f0f0f0']} />
+      <color attach="background" args={['#1a1a2e']} />
       
       <ambientLight intensity={0.8} />
       <directionalLight

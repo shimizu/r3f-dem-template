@@ -64,7 +64,13 @@ export const useGeoTiff = (url) => {
   const colorScale = useMemo(() => {
     if (!scales) return null;
     const domain = scales.yScale.domain();
-    return scaleSequential(domain, interpolateViridis);
+    // 0以下: Viridis、0以上: 黄色→オレンジ
+    const negativeScale = scaleLinear().domain([domain[0], 0]).range(['darkblue', 'skyblue']);
+    const positiveScale = scaleLinear().domain([0, domain[1]]).range(['yellow', 'orange']);
+
+    const scale = (value) => value <= 0 ? negativeScale(value) : positiveScale(value);
+    scale.domain = () => domain;
+    return scale;
   }, [scales]);
 
   return { surfaceData, scales, colorScale };
