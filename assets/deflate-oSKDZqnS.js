@@ -1,0 +1,1 @@
+import{t as e}from"./index-C8BTvAkD.js";import{t}from"./pako.esm-BADY8kkc.js";var n=class extends e{decodeBlock(e){return t(new Uint8Array(e)).buffer}};export{n as default};
