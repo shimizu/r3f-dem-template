@@ -14,6 +14,7 @@ const CustomMaterial = shaderMaterial(
     uOverrideColor: new THREE.Color('red'),
     uContourInterval: 50.0,
     uContourColor: new THREE.Color('white'),
+    uShowContour: 1.0,
   },
   // 2. Vertex Shader: 頂点シェーダーのGLSLコード
   vertexShader,
@@ -25,7 +26,7 @@ const CustomMaterial = shaderMaterial(
 // これにより、JSX内で <customMaterial /> のように小文字で使用できる
 extend({ CustomMaterial });
 
-const Surface = ({ data, scales, colorScale, contourInterval, contourColor }) => {
+const Surface = ({ data, scales, colorScale, contourInterval, contourColor, showContour }) => {
   const { yScale } = scales;
   const { width, height, widthSegments, heightSegments } = data;
 
@@ -72,6 +73,7 @@ const Surface = ({ data, scales, colorScale, contourInterval, contourColor }) =>
         side={THREE.DoubleSide}
         uContourInterval={contourInterval}
         uContourColor={contourColor}
+        uShowContour={showContour ? 1.0 : 0.0}
       />
     </mesh>
   );

@@ -7,6 +7,7 @@ uniform vec3 uOverrideColor;   // 上書き用の色
 uniform float uBlend;          // vColorとuOverrideColorのブレンド率 (0.0 = vColor, 1.0 = uOverrideColor)
 uniform float uContourInterval;// 等高線の間隔（メートル単位）
 uniform vec3 uContourColor;    // 等高線の色
+uniform float uShowContour;    // 等高線の表示/非表示 (1.0 = 表示, 0.0 = 非表示)
 
 void main() {
   // --- 1. ベースカラーの計算 ---
@@ -24,6 +25,9 @@ void main() {
   // smoothstep関数を使って、線のエッジを滑らかにする（アンチエイリアシング）
   // distanceToContourが (thickness - antiAlias) から (thickness + antiAlias) の範囲にあるとき、0から1に滑らかに変化する
   float lineFactor = 1.0 - smoothstep(thickness - antiAlias, thickness + antiAlias, distanceToContour);
+
+  // uShowContourが0.0のとき、lineFactorを0にして等高線を非表示にする
+  lineFactor *= uShowContour;
 
   // --- 3. 最終的な色の合成 ---
   // lineFactorに応じて、ベースカラーと等高線の色を混合する

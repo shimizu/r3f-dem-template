@@ -6,10 +6,12 @@ import Axis from '../components/Axis';
 import Surface from '../components/Surface';
 
 function GeoTiffSurfaceScene({ onScalesReady }) {
-  const { surfaceData: data, scales, colorScale } = useGeoTiff('data/sado_dem.tif');
+  const { surfaceData: data, scales, colorScale } = useGeoTiff('data/output_GEBCOIceTopo_resize.tif');
 
   // levaのuseControlsフックを使って、GUIコントロールを作成
-  const { contourInterval, contourColor } = useControls({
+  const { contourInterval, contourColor, showContour } = useControls({
+    // "Show Contour"というラベルの等高線表示切り替えチェックボックス
+    showContour: { value: true, label: 'Show Contour' },
     // "Contour Interval (m)"というラベルのスライダーコントロール
     contourInterval: { value: 50, min: 1, max: 200, step: 1, label: 'Contour Interval (m)' },
     // "Contour Color"というラベルのカラーピッカーコントロール
@@ -59,6 +61,7 @@ function GeoTiffSurfaceScene({ onScalesReady }) {
           colorScale={colorScale}
           contourInterval={contourInterval}
           contourColor={contourColor}
+          showContour={showContour}
         />
       </group>
     </>
