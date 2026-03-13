@@ -254,6 +254,25 @@ body {
   white-space: pre-wrap;
 }
 
+/* データソース引用リンク */
+.data-source {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 100;
+  font-size: 11px;
+  color: #ffffff;
+}
+
+.data-source a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.data-source a:hover {
+  color: #a0aec0;
+}
+
 /* レスポンシブ調整 */
 @media (max-width: 768px) {
   .app-header {

@@ -43,6 +43,10 @@ function App() {
         <Legend yScale={activeScales.yScale} colorScale={activeScales.colorScale} />
       )}
 
+      <div className="data-source">
+        Data: <a href="https://www.ukmto.org/recent-incidents" target="_blank" rel="noopener noreferrer">UKMTO</a>
+      </div>
+
       {selectedPoint && (
         <div className="detail-panel">
           <div className="detail-panel-header">
