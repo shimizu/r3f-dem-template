@@ -15,7 +15,7 @@ function App() {
       {showHeader && (
         <div className="app-header">
           <div className="app-header-top">
-            <h1 className="app-title">3D 標高マップビューア</h1>
+            <h1 className="app-title">ホルムズ海峡インシデントビューア</h1>
             <button className="app-header-close" onClick={() => setShowHeader(false)}>
               &times;
             </button>

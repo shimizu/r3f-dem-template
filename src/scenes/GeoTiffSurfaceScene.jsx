@@ -4,8 +4,9 @@ import { useControls } from 'leva';
 import { useGeoTiff } from '../hooks/useGeoTiff';
 import Axis from '../components/Axis';
 import Surface from '../components/Surface';
+import PointMarkers from '../components/PointMarkers';
 
-function GeoTiffSurfaceScene({ onScalesReady }) {
+function GeoTiffSurfaceScene({ onScalesReady, onSelectPoint }) {
   const { surfaceData: data, scales, colorScale } = useGeoTiff('data/output_GEBCOIceTopo_resize.tif');
 
   // levaのuseControlsフックを使って、GUIコントロールを作成
@@ -62,6 +63,12 @@ function GeoTiffSurfaceScene({ onScalesReady }) {
           contourInterval={contourInterval}
           contourColor={contourColor}
           showContour={showContour}
+        />
+        <PointMarkers
+          url="data/point.json"
+          scales={scales}
+          surfaceData={data}
+          onSelect={onSelectPoint}
         />
       </group>
     </>

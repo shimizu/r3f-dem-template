@@ -7,17 +7,19 @@ export default defineConfig({
   plugins: [react()],
   build: {
     chunkSizeWarningLimit: 1000,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom'],
-          three: ['three'],
-          fiber: ['@react-three/fiber'],
-          drei: ['@react-three/drei'],
-          useControls: ['leva'],
-          postprocessing: ["@react-three/postprocessing"],
-        }
-      }
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/]react/, priority: 20 },
+            { name: 'three', test: /node_modules[\\/]three/, priority: 15 },
+            { name: 'fiber', test: /node_modules[\\/]@react-three[\\/]fiber/, priority: 10 },
+            { name: 'drei', test: /node_modules[\\/]@react-three[\\/]drei/, priority: 10 },
+            { name: 'useControls', test: /node_modules[\\/]leva/, priority: 10 },
+            { name: 'postprocessing', test: /node_modules[\\/]@react-three[\\/]postprocessing/, priority: 10 },
+          ],
+        },
+      },
     }
   }
 
